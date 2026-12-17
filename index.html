@@ -224,7 +224,7 @@ article p.key{margin:3.25rem 0 2.25rem;padding:2rem 0}
       <div><div class="music-title">Nuvole Bianche</div><div class="music-subtitle">Ludovico Einaudi · Piano</div></div>
     </div>
     <div class="music-timeline"><span id="musicCurrent">0:00</span><input class="music-seek" id="musicSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="ตำแหน่งเพลง"><span id="musicDuration">0:00</span></div>
-    <div class="music-volume-row"><label class="music-volume-label" for="musicVolume">ระดับเสียง</label><input class="music-volume" id="musicVolume" type="range" min="0" max="100" value="17" step="1" aria-label="ปรับระดับเสียง"><span class="music-volume-value" id="musicVolumeValue">17%</span></div>
+    <div class="music-volume-row"><label class="music-volume-label" for="musicVolume">ระดับเสียง</label><input class="music-volume" id="musicVolume" type="range" min="0" max="100" value="50" step="1" aria-label="ปรับระดับเสียง"><span class="music-volume-value" id="musicVolumeValue">50%</span></div>
     <audio id="articleMusic" preload="metadata" autoplay loop><source src="nuvole-bianche.mp3" type="audio/mpeg">เบราว์เซอร์ของท่านไม่รองรับการเล่นเสียง</audio>
   </div>
 </header>
@@ -305,7 +305,7 @@ article p.key{margin:3.25rem 0 2.25rem;padding:2rem 0}
 <p>บางครั้งข้าพเจ้ารู้สึกราวกับเดินทางมาถึงโลกอีกใบหนึ่ง ทั้งที่ยังอยู่ท่ามกลางผู้คนกลุ่มเดิม ถนนสายเดิม และเหตุการณ์ธรรมดาในชีวิตประจำวัน โลกไม่ได้เปลี่ยนไปมากนัก แต่สายตาที่ใช้มองโลกไม่เหมือนเดิมอีกแล้ว</p>
 <p>ข้าพเจ้าเหมือนได้พบทิวทัศน์แห่งหนึ่งซึ่งเต็มไปด้วยความสงบ เป็นโลกที่ผู้คนไม่ต้องแข่งขันกันเพื่อพิสูจน์คุณค่าของตัวเอง ไม่ต้องเหยียบย่ำกันเพื่อให้ใครคนหนึ่งยืนสูงขึ้น และไม่ต้องเกลียดชังกันเพียงเพราะความแตกต่าง</p>
 <blockquote>
-<p>ทิวทัศน์นั้นไม่ได้อยู่ที่ไหนไกล มันคือแสงยามเช้าที่ทอดผ่านถนนสายเดิม คนแปลกหน้าที่ยื่นมือค้ำประตูไว้ให้อีกคนที่เดินตามมา เสียงหัวเราะเบา ๆ ที่ดังมาจากท้ายรถโดยสาร ใครสักคนที่ยอมถอยให้อีกคนไปก่อนในแถวโดยไม่หวังว่าจะมีใครเห็น ทั้งหมดนี้ธรรมดาเสียจนเราเดินผ่านมันมาเป็นพัน ๆ ครั้ง โดยไม่เคยหยุดมองจริงจังสักครั้ง</p>
+<p>ทิวทัศน์นั้นไม่ได้อยู่ที่ไหนไกล มันคือแสงยามเช้าที่ทอดผ่านถนนสายเดิม คนแปลกหน้าที่ยื่นมือค้ำประตูไว้ให้อีกคนที่เดินตามมา เสียงหัวเราะเบา ๆ ที่ดังมาจากท้ายรถโดยสาร ใครสักคนที่ยอมถอยให้คนอื่นในแถวไปก่อนโดยไม่หวังว่าจะมีใครเห็น ทั้งหมดนี้ธรรมดาเสียจนเราเดินผ่านมันมาเป็นพัน ๆ ครั้ง โดยไม่เคยหยุดมองจริงจังสักครั้ง</p>
 </blockquote>
 <p>เป็นทิวทัศน์ที่แสนโรแมนติก เป็นความรู้สึกที่นุ่มนวลและแปลกประหลาด ราวกับได้ค้นพบบางสิ่งที่สวยงามซึ่งไม่เคยสังเกตเห็นมาก่อน ที่นั่นข้าพเจ้าชื่นชมความสามารถของผู้อื่นได้โดยไม่รู้สึกด้อยกว่า ยินดีกับความสำเร็จของใครได้โดยไม่ต้องเปรียบเทียบ และมองเห็นความผิดพลาดของมนุษย์ได้โดยไม่รีบตัดสินว่าเขาเป็นคนไม่ดี</p>
 <p>ข้าพเจ้าเริ่มมองเห็นว่ามนุษย์ทุกคนมีความงดงามในแบบของตัวเอง แม้ความงดงามนั้นจะไม่ปรากฏในรูปแบบที่เราคุ้นเคย หรือถูกบดบังด้วยข้อบกพร่องที่เขายังก้าวข้ามไม่ได้ก็ตาม</p>
@@ -383,7 +383,7 @@ article p.key{margin:3.25rem 0 2.25rem;padding:2rem 0}
   var musicVolumeValue = document.getElementById('musicVolumeValue');
   // Keep the piano present but unobtrusive; loop the complete composition.
   audio.loop = true;
-  audio.volume = 0.17;
+  audio.volume = 0.5;
   // Attempt audible autoplay. Browsers may block it until the reader interacts.
   var musicStarted = false;
   function startArticleMusic(event) {
