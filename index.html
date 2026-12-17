@@ -186,6 +186,22 @@ article p.key{margin:3.25rem 0 2.25rem;padding:2rem 0}
   .closing{padding:1rem 0 2rem}
 }
 
+
+/* Music player */
+.music-player{max-width:19rem;margin:1.65rem auto 0;padding:.85rem 1rem 1rem;border:1px solid var(--line);border-radius:3px;color:var(--soft);text-align:left}
+.music-meta{display:flex;align-items:center;gap:.7rem;margin-bottom:.55rem}
+.music-play{flex:0 0 2.35rem;width:2.35rem;height:2.35rem;border:1px solid var(--accent);border-radius:50%;background:transparent;color:var(--accent);font:inherit;cursor:pointer;display:grid;place-items:center}
+.music-play:focus-visible,.music-seek:focus-visible,.music-volume:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.music-title{font-size:.9rem;line-height:1.45}
+.music-subtitle{font-family:var(--serif-en);font-size:.88rem;font-style:italic;line-height:1.3;color:var(--soft);opacity:.85}
+.music-timeline{display:flex;align-items:center;gap:.55rem;font-size:.72rem;line-height:1;font-variant-numeric:tabular-nums}
+.music-seek{width:100%;height:3px;accent-color:var(--accent);cursor:pointer}
+.music-volume-row{display:flex;align-items:center;gap:.55rem;margin-top:.7rem;font-size:.72rem;line-height:1;font-variant-numeric:tabular-nums}
+.music-volume-label{white-space:nowrap;opacity:.85}
+.music-volume{flex:1;min-width:0;height:3px;accent-color:var(--accent);cursor:pointer}
+.music-volume-value{width:2.25rem;text-align:right}
+@media print{.music-player{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -200,6 +216,16 @@ article p.key{margin:3.25rem 0 2.25rem;padding:2rem 0}
     <button class="tool" type="button" data-act="copy">คัดลอกลิงก์</button>
     <button class="tool" type="button" data-act="share">ส่งต่อ</button>
     <button class="tool" type="button" data-act="print">พิมพ์ / บันทึก PDF</button>
+  </div>
+
+  <div class="music-player noprint" aria-label="เครื่องเล่นเพลงประกอบบทความ">
+    <div class="music-meta">
+      <button class="music-play" id="musicToggle" type="button" aria-label="เล่นเพลง" aria-pressed="false">▶</button>
+      <div><div class="music-title">Nuvole Bianche</div><div class="music-subtitle">Ludovico Einaudi · Piano</div></div>
+    </div>
+    <div class="music-timeline"><span id="musicCurrent">0:00</span><input class="music-seek" id="musicSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="ตำแหน่งเพลง"><span id="musicDuration">0:00</span></div>
+    <div class="music-volume-row"><label class="music-volume-label" for="musicVolume">ระดับเสียง</label><input class="music-volume" id="musicVolume" type="range" min="0" max="100" value="17" step="1" aria-label="ปรับระดับเสียง"><span class="music-volume-value" id="musicVolumeValue">17%</span></div>
+    <audio id="articleMusic" preload="metadata" autoplay loop><source src="nuvole-bianche.mp3" type="audio/mpeg">เบราว์เซอร์ของท่านไม่รองรับการเล่นเสียง</audio>
   </div>
 </header>
 
@@ -235,9 +261,10 @@ article p.key{margin:3.25rem 0 2.25rem;padding:2rem 0}
 <p>แม้แต่เรื่องเล็ก ๆ ในชีวิตประจำวัน เช่น รถคันหนึ่งที่เปลี่ยนเลนโดยไม่เปิดไฟเลี้ยวจนเกือบเกิดอุบัติเหตุ เราก็อาจโกรธขึ้นมาได้ เพราะลึก ๆ แล้วเราคาดหวังว่าผู้อื่นจะระมัดระวังและรับผิดชอบต่อผู้ใช้ถนนคนอื่นเช่นเดียวกับเรา</p>
 <p>แต่เมื่อพิจารณาให้ลึกลงไป ข้าพเจ้าพบว่าเราไม่อาจกำหนดให้มนุษย์ทุกคนมีความคิด ความสามารถ ความเข้าใจ หรือมาตรฐานในการใช้ชีวิตเหมือนกันได้ เราบังคับให้ใครเติบโตในแบบที่เราต้องการไม่ได้ บังคับให้ใครมองเห็นสิ่งที่เรามองเห็นไม่ได้ ผู้คนต่างมีประสบการณ์ ภูมิหลัง ข้อจำกัด และโลกภายในที่ไม่เหมือนกัน บางคนยังไม่เคยตระหนักถึงสิ่งที่เราตระหนัก บางคนยังไม่พร้อมจะเปลี่ยน และบางคนเลือกอยู่ในพื้นที่ที่เขารู้สึกปลอดภัย แม้พื้นที่นั้นจะไม่ใช่ที่ที่เราปรารถนาให้เขาอยู่</p>
 <p>ข้าพเจ้าจึงเริ่มเลือกที่จะทำความเข้าใจมากกว่าตัดสิน</p>
-<p>นั่นอาจเป็นสิ่งที่ดีที่สุดที่มนุษย์คนหนึ่งทำได้ในช่วงเวลานั้น หรืออาจเป็นเพียงขอบเขตสูงสุดที่เขาเอื้อมถึงจากจุดที่เขายืนอยู่</p>
-<p>ข้าพเจ้าไม่จำเป็นต้องเห็นด้วยกับทุกการกระทำ ไม่ต้องยอมรับทุกความคิด ไม่ต้องชื่นชมทุกการตัดสินใจของใคร เพียงแต่ไม่ต้องการให้ความต่างเหล่านั้นกลายเป็นเหตุผลให้ข้าพเจ้าเกลียดชังหรือดูแคลนเขา</p>
-<p>หากเราเปลี่ยนผู้อื่นไม่ได้ อย่างน้อยเราก็ยังเปลี่ยนมุมมองที่มีต่อเขาได้ เราอาจลองเปลี่ยนคำถามจาก &quot;ทำไมเขาถึงเป็นคนแบบนี้?&quot; เป็น &quot;มีสิ่งใดบ้างที่ทำให้เขากลายเป็นคนแบบที่เขาเป็นในวันนี้?&quot; เราอาจไม่เคยได้คำตอบที่แท้จริง แต่เพียงการถามเช่นนั้นก็ช่วยให้เรามองเห็นมนุษย์ที่อยู่เบื้องหลังการกระทำของเขามากขึ้น</p>
+<p>บางที สิ่งที่มนุษย์คนหนึ่งแสดงออกมาอาจเป็นผลจากเรื่องราว ประสบการณ์ และเงื่อนไขต่าง ๆ ที่หล่อหลอมให้เขาเป็นอย่างที่เป็น ซึ่งเราอาจไม่มีวันรับรู้ได้ทั้งหมด</p>
+<p>ข้าพเจ้าไม่จำเป็นต้องเห็นด้วยกับทุกการกระทำ ไม่ต้องยอมรับทุกความคิด หรือชื่นชมทุกการตัดสินใจของใคร เพียงแต่ไม่อยากให้ความแตกต่างเหล่านั้นกลายเป็นเหตุผลให้ข้าพเจ้าเกลียดชังหรือดูแคลนเขา</p>
+<p>หากเราเปลี่ยนผู้อื่นไม่ได้ อย่างน้อยเราก็ยังเลือกวิธีที่จะมองพวกเขาได้ เราอาจลองเปลี่ยนคำถามจาก &quot;ทำไมเขาถึงเป็นคนแบบนี้?&quot; เป็น &quot;มีเรื่องราวอะไรบ้างที่เราอาจยังไม่เคยรับรู้เกี่ยวกับเขา?&quot;</p>
+<p>เราอาจไม่มีวันเข้าใจเรื่องราวของใครได้ทั้งหมด แต่บางครั้ง การยอมรับว่าเรายังไม่รู้จักใครดีพอ ก็อาจเป็นจุดเริ่มต้นของความเข้าใจที่งดงามแล้ว</p>
 <p>การปลดปล่อยตัวเองจากความคาดหวังที่ไม่จำเป็น อาจเป็นอิสรภาพรูปแบบหนึ่งที่มนุษย์มอบให้ตัวเองได้</p>
 <h2><span class="num">IV.</span>ความสงบที่ไม่จำเป็นต้องแลกด้วยการสูญเสียตัวเอง</h2>
 <p>การทำความเข้าใจผู้อื่นไม่ได้หมายความว่าเราต้องยอมรับทุกสิ่งที่เขากระทำ และการมีใจสงบก็ไม่ได้หมายความว่าเราต้องละทิ้งสิทธิที่จะปกป้องตัวเอง</p>
@@ -347,6 +374,53 @@ article p.key{margin:3.25rem 0 2.25rem;padding:2rem 0}
   window.addEventListener('resize', prog);
   prog();
   var toast = document.getElementById('toast'), timer;
+  var audio = document.getElementById('articleMusic');
+  var musicToggle = document.getElementById('musicToggle');
+  var musicSeek = document.getElementById('musicSeek');
+  var musicCurrent = document.getElementById('musicCurrent');
+  var musicDuration = document.getElementById('musicDuration');
+  var musicVolume = document.getElementById('musicVolume');
+  var musicVolumeValue = document.getElementById('musicVolumeValue');
+  // Keep the piano present but unobtrusive; loop the complete composition.
+  audio.loop = true;
+  audio.volume = 0.17;
+  // Attempt audible autoplay. Browsers may block it until the reader interacts.
+  var musicStarted = false;
+  function startArticleMusic(event) {
+    if (event && event.target && event.target.closest && event.target.closest('#musicToggle')) return;
+    if (musicStarted || !audio.paused) return;
+    audio.play().then(function () { musicStarted = true; }).catch(function () {});
+  }
+  startArticleMusic();
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (eventName) {
+    document.addEventListener(eventName, startArticleMusic, { once: true, passive: true });
+  });
+  function timeLabel(seconds) {
+    if (!isFinite(seconds)) return '0:00';
+    var m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  musicToggle.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.play().catch(function () { say('ไม่สามารถเล่นเพลงได้ในขณะนี้'); });
+    } else audio.pause();
+  });
+  audio.addEventListener('play', function () { musicStarted = true; musicToggle.textContent = 'Ⅱ'; musicToggle.setAttribute('aria-label', 'หยุดเพลงชั่วคราว'); musicToggle.setAttribute('aria-pressed', 'true'); });
+  audio.addEventListener('pause', function () { musicToggle.textContent = '▶'; musicToggle.setAttribute('aria-label', 'เล่นเพลง'); musicToggle.setAttribute('aria-pressed', 'false'); });
+  audio.addEventListener('loadedmetadata', function () { musicDuration.textContent = timeLabel(audio.duration); });
+  audio.addEventListener('timeupdate', function () {
+    musicCurrent.textContent = timeLabel(audio.currentTime);
+    if (isFinite(audio.duration) && audio.duration > 0) musicSeek.value = Math.round(audio.currentTime / audio.duration * 1000);
+  });
+  musicSeek.addEventListener('input', function () {
+    if (isFinite(audio.duration) && audio.duration > 0) audio.currentTime = Number(musicSeek.value) / 1000 * audio.duration;
+  });
+  musicVolume.addEventListener('input', function () {
+    var level = Number(musicVolume.value);
+    audio.volume = level / 100;
+    musicVolumeValue.textContent = level + '%';
+  });
+
 
   function say(msg) {
     toast.textContent = msg;
